@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5b5bd6">
+  <title>My Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true">✦</span>
+        <span class="brand-name">Assistant</span>
+      </div>
+      <div class="head-actions">
+        <button id="voiceToggle" class="icon-btn" type="button" title="Voice answers are on" aria-label="Voice answers" aria-pressed="true">🔊</button>
+        <button id="newChat" class="icon-btn" type="button" title="New chat" aria-label="New chat">＋</button>
+        <button id="openSettings" class="icon-btn" type="button" title="Settings" aria-label="Settings">⚙</button>
+      </div>
+    </header>
+
+    <main id="messages" aria-live="polite"></main>
+
+    <footer class="composer-wrap">
+      <div id="status" class="status" hidden></div>
+      <div id="attachBar" class="attach-bar" hidden>
+        <img id="attachThumb" class="attach-thumb" alt="" hidden>
+        <span id="attachName" class="attach-name"></span>
+        <button id="removeAttach" class="mini-btn" type="button" aria-label="Remove attachment">✕</button>
+      </div>
+      <div class="chips" aria-label="Study helpers">
+        <button class="chip" type="button" data-prefix="Explain this simply, step by step: ">Explain</button>
+        <button class="chip" type="button" data-prefix="Summarize this in short, clear points: ">Summary</button>
+        <button class="chip" type="button" data-prefix="Make 5 quiz questions with answers from this: ">Quiz</button>
+      </div>
+      <div class="composer">
+        <button id="photoBtn" class="icon-btn" type="button" title="Send a photo" aria-label="Send a photo">📷</button>
+        <button id="fileBtn" class="icon-btn" type="button" title="Send a text file" aria-label="Send a text file">📎</button>
+        <textarea id="input" rows="1" placeholder="Ask anything..." enterkeyhint="enter" autocapitalize="sentences"></textarea>
+        <button id="micBtn" class="icon-btn" type="button" title="Talk to me" aria-label="Record your voice">🎤</button>
+        <button id="sendBtn" class="send-btn" type="button" title="Send" aria-label="Send">➤</button>
+      </div>
+    </footer>
+
+    <input type="file" id="photoInput" accept="image/*" hidden>
+    <input type="file" id="fileInput" accept=".txt,.md,.csv,.json,.log,text/*" hidden>
+
+    <div id="settingsModal" class="modal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+        <div class="modal-head">
+          <h2 id="settingsTitle">Settings</h2>
+          <button id="closeSettings" class="icon-btn" type="button" aria-label="Close settings">✕</button>
+        </div>
+
+        <label class="field">
+          <span>Cloudflare Account ID</span>
+          <input id="setAccount" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. 023e105f4ecef8ad9ca31a8372d0c353">
+        </label>
+        <label class="field">
+          <span>Cloudflare API token</span>
+          <input id="setToken" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Workers AI token">
+        </label>
+        <label class="field">
+          <span>Model (text and photos)</span>
+          <input id="setModel" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@cf/google/gemma-4-26b-a4b-it">
+        </label>
+        <label class="field">
+          <span>Voice speaker</span>
+          <select id="setSpeaker">
+            <option value="luna">Luna</option>
+            <option value="asteria">Asteria</option>
+            <option value="orion">Orion</option>
+            <option value="apollo">Apollo</option>
+            <option value="aurora">Aurora</option>
+            <option value="athena">Athena</option>
+            <option value="thalia">Thalia</option>
+            <option value="zeus">Zeus</option>
+          </select>
+        </label>
+        <label class="switch-row">
+          <span>Read answers aloud</span>
+          <input id="setVoice" type="checkbox">
+        </label>
+
+        <p class="hint">Your key stays on this phone. It is sent only to Cloudflare.</p>
+        <p class="hint">Other free models you can type: <code>@cf/openai/gpt-oss-120b</code> (strong text), <code>@cf/qwen/qwen3.8-27b</code> (strong with photos, uses more of the free daily limit).</p>
+        <p class="hint" id="testResult" hidden></p>
+
+        <div class="modal-actions">
+          <button id="testKey" class="btn ghost" type="button">Test connection</button>
+          <button id="saveSettings" class="btn primary" type="button">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
