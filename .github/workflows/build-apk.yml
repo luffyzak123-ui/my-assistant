@@ -29,6 +29,11 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
+      - name: Rebuild large files
+        run: |
+          cat .build/parts/app.js.gz.b64.* | base64 -d | gunzip > www/app.js
+          cat .build/parts/package-lock.json.gz.b64.* | base64 -d | gunzip > package-lock.json
+
       - name: Install dependencies
         run: npm ci
 
