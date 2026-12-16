@@ -1,0 +1,10 @@
+{
+  "appId": "com.myassistant.app",
+  "appName": "My Assistant",
+  "webDir": "www",
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}
